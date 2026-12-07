@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS laelo_designs CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE laelo_designs;
+CREATE TABLE admins(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(120) NOT NULL,email VARCHAR(190) NOT NULL UNIQUE,password VARCHAR(255) NOT NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;
+CREATE TABLE categories(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(100) NOT NULL UNIQUE,slug VARCHAR(120) NOT NULL UNIQUE) ENGINE=InnoDB;
+CREATE TABLE posts(id INT AUTO_INCREMENT PRIMARY KEY,category_id INT NULL,title VARCHAR(220) NOT NULL,slug VARCHAR(240) NOT NULL UNIQUE,excerpt TEXT,content LONGTEXT NOT NULL,cover_image VARCHAR(255),status ENUM('draft','published') DEFAULT 'draft',created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,FOREIGN KEY(category_id) REFERENCES categories(id) ON DELETE SET NULL) ENGINE=InnoDB;
+CREATE TABLE portfolio(id INT AUTO_INCREMENT PRIMARY KEY,title VARCHAR(180) NOT NULL,description TEXT,media_path VARCHAR(255) NOT NULL,media_type ENUM('image','video') DEFAULT 'image',created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;
+CREATE TABLE comments(id INT AUTO_INCREMENT PRIMARY KEY,post_id INT NOT NULL,name VARCHAR(120) NOT NULL,email VARCHAR(190) NOT NULL,comment TEXT NOT NULL,status ENUM('pending','approved','rejected') DEFAULT 'pending',created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(post_id) REFERENCES posts(id) ON DELETE CASCADE) ENGINE=InnoDB;
+CREATE TABLE subscribers(id INT AUTO_INCREMENT PRIMARY KEY,email VARCHAR(190) NOT NULL UNIQUE,status ENUM('active','unsubscribed') DEFAULT 'active',created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB;
+CREATE TABLE settings(setting_key VARCHAR(100) PRIMARY KEY,setting_value TEXT NOT NULL) ENGINE=InnoDB;
+INSERT IGNORE INTO categories(name,slug) VALUES ('Brand Identity','brand-identity'),('Social Media Design','social-media-design'),('Creative Insights','creative-insights');
+INSERT IGNORE INTO settings(setting_key,setting_value) VALUES ('whatsapp','260XXXXXXXXX'),('contact_email','hello@laelodesigns.com');
